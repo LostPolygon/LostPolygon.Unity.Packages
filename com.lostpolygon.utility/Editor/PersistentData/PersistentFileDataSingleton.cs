@@ -3,7 +3,10 @@ using UnityEditor;
 using UnityEngine;
 
 namespace LostPolygon.Unity.Utility.Editor {
-    public abstract class PersistentFileDataSingleton<TData> where TData : class {
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
+    public abstract partial class PersistentFileDataSingleton<TData> where TData : class {
         protected static PersistentFileDataSingleton<TData> _instance;
 
         private TData _data;
@@ -109,7 +112,7 @@ namespace LostPolygon.Unity.Utility.Editor {
                 return;
             }
 
-            string directoryName = Path.GetDirectoryName(FilePath);
+            string directoryName = Path.GetDirectoryName(FilePath)!;
             if (!Directory.Exists(directoryName)) {
                 Directory.CreateDirectory(directoryName);
             }

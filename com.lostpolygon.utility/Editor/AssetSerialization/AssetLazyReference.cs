@@ -16,19 +16,19 @@ namespace LostPolygon.Unity.Utility.Editor {
         private AssetReference _assetReference;
 
         [SerializeField]
-        private int _cachedInstanceId;
+        private EntityIdCompat  _cachedEntityId;
 
         public AssetReference AssetReference => _assetReference;
 
-        public AssetLazyReference(AssetReference assetReference, int instanceId = 0) {
+        public AssetLazyReference(AssetReference assetReference, EntityIdCompat entityId = default) {
             _assetReference = assetReference;
-            _cachedInstanceId = instanceId;
+            _cachedEntityId = entityId;
         }
 
         public T GetInstance() {
             T instance = AssetLazyReferenceUtility.GetInstance(
                 () => _assetReference.Load() as T,
-                ref _cachedInstanceId
+                ref _cachedEntityId
             );
 
             return instance;

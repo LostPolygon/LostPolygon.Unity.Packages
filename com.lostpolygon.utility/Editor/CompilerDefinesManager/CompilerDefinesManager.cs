@@ -6,6 +6,9 @@ using UnityEditor;
 using UnityEditor.Build;
 
 namespace LostPolygon.Unity.Utility.Editor {
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class CompilerDefinesManager {
         public static readonly IReadOnlyList<ManagedCompilerDefine> CompilerDefines;
 

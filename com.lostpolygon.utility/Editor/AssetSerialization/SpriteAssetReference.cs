@@ -7,8 +7,8 @@ using Object = UnityEngine.Object;
 
 namespace LostPolygon.Unity.Utility.Editor {
     /// <summary>
-    /// Project-wise reference to a persistent UnityEngine.Object asset,
-    /// identified by asset GUID and subasset LocalIdentifier.
+    /// Project-wise reference to a persistent UnityEngine.Sprite asset,
+    /// identified by asset GUID and local sprite ID.
     /// </summary>
     [Serializable]
     public struct SpriteAssetReference :

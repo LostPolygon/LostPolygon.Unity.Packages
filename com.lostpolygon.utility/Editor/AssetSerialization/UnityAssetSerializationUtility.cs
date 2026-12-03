@@ -25,13 +25,13 @@ namespace LostPolygon.Unity.Utility.Editor {
 
         public static TLazyReferenceType CreateAssetLazyReference<TLazyReferenceType>(
             Object unityObject,
-            Func<AssetReference, int, TLazyReferenceType> createFunc
+            Func<AssetReference, EntityIdCompat, TLazyReferenceType> createFunc
         ) where TLazyReferenceType : class {
             AssetReference? assetReference = GetAssetPersistentReference(unityObject);
             if (assetReference == null)
                 return null;
 
-            TLazyReferenceType lazyReference = createFunc(assetReference.Value, unityObject.GetInstanceID());
+            TLazyReferenceType lazyReference = createFunc(assetReference.Value, unityObject.GetEntityIdCompat());
             return lazyReference;
         }
     }

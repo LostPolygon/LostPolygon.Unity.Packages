@@ -10,6 +10,9 @@ namespace LostPolygon.Unity.Utility.Editor {
     /// <summary>
     /// Utilities for working with build platforms.
     /// </summary>
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class BuildPlatformsUtility {
         public static BuildPlatform[] ValidBuildPlatforms { get; }
         public static Dictionary<BuildPlatformId, BuildPlatform> BuildPlatformIdToBuildPlatformMap { get; }

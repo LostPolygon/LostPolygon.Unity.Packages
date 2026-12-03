@@ -1,6 +1,9 @@
 #if LP_UNITY_2D_SPRITE_ENABLED
 
 using UnityEditor;
+#if UNITY_6000_0_OR_NEWER
+using UnityEngine;
+#endif
 
 namespace LostPolygon.Unity.Utility.Editor {
     public static class SpriteRectExtensions {

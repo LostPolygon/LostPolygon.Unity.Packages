@@ -16,16 +16,16 @@ namespace LostPolygon.Unity.Utility.Editor {
         private SpriteAssetReference _assetReference;
 
         [SerializeField]
-        private int _cachedInstanceId;
+        private EntityIdCompat _cachedEntityId;
 
         [NonSerialized]
         private Sprite _cachedInstance;
 
         public SpriteAssetReference AssetReference => _assetReference;
 
-        public SpriteAssetLazyReference(SpriteAssetReference spriteAssetReference, int instanceId = 0) {
+        public SpriteAssetLazyReference(SpriteAssetReference spriteAssetReference, EntityIdCompat entityId = default) {
             _assetReference = spriteAssetReference;
-            _cachedInstanceId = instanceId;
+            _cachedEntityId = entityId;
             _cachedInstance = null;
         }
 
@@ -37,7 +37,7 @@ namespace LostPolygon.Unity.Utility.Editor {
                 SpriteAssetReference tmpAssetReference = _assetReference;
                 _cachedInstance = AssetLazyReferenceUtility.GetInstance(
                     () => tmpAssetReference.Load(),
-                    ref _cachedInstanceId
+                    ref _cachedEntityId
                 );
             }
 
@@ -66,7 +66,7 @@ namespace LostPolygon.Unity.Utility.Editor {
         public static SpriteAssetLazyReference FromSprite(Sprite sprite, string spriteTextureGuid) {
             return new SpriteAssetLazyReference(
                 new SpriteAssetReference(spriteTextureGuid, sprite.GetSpriteID()),
-                sprite.GetInstanceID()
+                sprite.GetEntityIdCompat()
             );
         }
 

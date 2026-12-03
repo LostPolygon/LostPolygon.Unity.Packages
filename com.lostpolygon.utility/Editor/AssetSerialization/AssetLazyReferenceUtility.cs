@@ -6,21 +6,25 @@ namespace LostPolygon.Unity.Utility.Editor {
     public static class AssetLazyReferenceUtility {
         public static T GetInstance<T>(
             Func<T> loadFunc,
-            ref int cachedInstanceId
+            ref EntityIdCompat cachedEntityId
         ) where T : Object {
             T instance;
-            if (cachedInstanceId == 0) {
+            if (cachedEntityId.IsNone) {
                 instance = loadFunc();
-                cachedInstanceId = instance == null ? 0 : instance.GetInstanceID();
+                cachedEntityId = instance == null ? EntityIdCompat.None : instance.GetEntityIdCompat();
                 return instance;
             }
 
-            instance = EditorUtility.InstanceIDToObject(cachedInstanceId) as T;
+#if UNITY_6000_4_OR_NEWER
+            instance = EditorUtility.EntityIdToObject(cachedEntityId) as T;
+#else
+            instance = EditorUtility.InstanceIDToObject((int)cachedEntityId) as T;
+#endif
             if (instance != null)
                 return instance;
 
             instance = loadFunc();
-            cachedInstanceId = instance == null ? 0 : instance.GetInstanceID();
+            cachedEntityId = instance == null ? EntityIdCompat.None : instance.GetEntityIdCompat();
 
             return instance;
         }

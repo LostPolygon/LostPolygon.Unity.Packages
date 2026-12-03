@@ -6,6 +6,9 @@ namespace LostPolygon.Unity.Utility.Editor {
     /// <summary>
     /// Exposes non-public members of the <see cref="UnityEditor.EditorGUILayout"/> via reflection.
     /// </summary>
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class EditorGUILayoutInternals {
         private static ReflectionWrapper Wrapped { get; } =
             ReflectionWrapper.Wrap(typeof(EditorGUILayout)); 

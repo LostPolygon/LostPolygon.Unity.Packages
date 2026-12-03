@@ -10,6 +10,9 @@ namespace LostPolygon.Unity.Utility.Editor {
     /// <summary>
     /// <see cref="TextureImporter"/> helper extensions.
     /// </summary>
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class TextureImporterExtensions {
 #if LP_UNITY_2D_SPRITE_ENABLED
         private static readonly SpriteDataProviderFactories SpriteDataProviderFactories;

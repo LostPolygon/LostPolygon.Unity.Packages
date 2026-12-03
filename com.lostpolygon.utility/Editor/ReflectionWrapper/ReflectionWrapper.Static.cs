@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Reflection;
 
 namespace LostPolygon.Unity.Utility.Editor {
+#if UNITY_6000_6_OR_NEWER
+    [global::Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
     public partial struct ReflectionWrapper {
         private static readonly Dictionary<string, Type> TypeNameToType = new();
         private static readonly Dictionary<Type, TypeMemberInfo> TypeMemberInfos = new();
@@ -19,10 +22,18 @@ namespace LostPolygon.Unity.Utility.Editor {
             if (TypeNameToType.TryGetValue(typeName, out Type type))
                 return type;
 
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies()) {
+            IReadOnlyList<Assembly> assemblies =
+#if UNITY_6000_5_OR_NEWER
+                UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
+                AppDomain.CurrentDomain.GetAssemblies();
+#endif
+            foreach (Assembly assembly in assemblies) {
                 type = assembly.GetType(typeName);
-                if (type != null)
+                if (type != null) {
+                    TypeNameToType[typeName] = type;
                     return type;
+                }
             }
 
             return null;
