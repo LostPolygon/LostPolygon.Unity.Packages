@@ -72,7 +72,7 @@ namespace LostPolygon.Unity.Utility.Editor {
         }
 
         public static void EndPlatformGrouping() {
-            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndBuildTargetSelectionGrouping();
         }
     }
 }

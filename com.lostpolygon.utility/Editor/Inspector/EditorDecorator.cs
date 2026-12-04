@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -112,6 +113,11 @@ namespace LostPolygon.Unity.Utility.Editor {
         protected void CallDecoratedOnSceneGUI() {
             ReflectionWrapper.Wrap(_decoratedEditor).Method("OnSceneGUI").Invoke();
         }
+
+        protected SerializedObject CallGetSerializedObjectInternal() =>
+            (SerializedObject) ReflectionWrapper.Wrap(this)
+                .Method("GetSerializedObjectInternal")
+                .Invoke();
 
         protected void CreateDecoratedInspector() {
             DestroyDecoratedInspector();

@@ -5,10 +5,13 @@ using Object = UnityEngine.Object;
 namespace LostPolygon.Unity.Utility {
     public static class TextureExtensions {
         public static NativeArray<Color32> GetPixels32Reliable(this Texture2D texture, int mipLevel = 0, Allocator allocator = Allocator.Temp) {
-            return
-                texture.isReadable ?
-                    texture.GetPixelData<Color32>(mipLevel) :
-                    GetPixels32WithRenderTexture(texture, mipLevel, allocator);
+            if (!texture.isReadable) 
+                return texture.GetPixels32WithRenderTexture(mipLevel, allocator);
+            
+            if (texture.format == TextureFormat.RGBA32)
+                return texture.GetPixelData<Color32>(mipLevel);
+                
+            return new NativeArray<Color32>(texture.GetPixels32(), allocator);
         }
 
         private static NativeArray<Color32> GetPixels32WithRenderTexture(this Texture2D texture, int mipLevel, Allocator allocator) {

@@ -62,9 +62,7 @@ namespace LostPolygon.Unity.Utility.Editor {
             return null;
         }
 
-        public override string ToString() {
-            return $"{_guid}:{_spriteId}";
-        }
+        public override string ToString() => $"{_guid}:{_spriteId}";
 
         public bool Equals(SpriteAssetReference other) {
             return
